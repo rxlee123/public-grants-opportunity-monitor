@@ -1,0 +1,13 @@
+{
+  "actorSpecification":1,
+  "views":{"opportunities":{
+    "title":"Funding opportunities",
+    "transformation":{"fields":["closeDate","title","agency","awardCeilingUsd","costSharing","number","url"]},
+    "display":{"component":"table","properties":{
+      "closeDate":{"label":"Closes","format":"text"},"title":{"label":"Opportunity","format":"text"},
+      "agency":{"label":"Agency","format":"text"},"awardCeilingUsd":{"label":"Maximum USD","format":"number"},
+      "costSharing":{"label":"Cost share","format":"boolean"},"number":{"label":"Notice","format":"text"},
+      "url":{"label":"Grants.gov","format":"link"}
+    }}
+  }}
+}

@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "public-grants-opportunity-monitor",
+  "title": "Public Grants Opportunity Monitor | Grants.gov",
+  "description": "Find posted US federal funding notices with deadlines, agency, award limits and applicant categories.",
+  "version": "1.0",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {"dataset": "./dataset_schema.json"}
+}

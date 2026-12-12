@@ -1,0 +1,9 @@
+{
+  "title":"Search posted US grants", "type":"object", "schemaVersion":1,
+  "properties":{
+    "keyword":{"title":"Keyword","description":"Grants.gov full-text search. Omit to browse all posted notices.","type":"string","editor":"textfield","maxLength":120,"prefill":"energy"},
+    "maxResults":{"title":"Maximum opportunities","description":"Upper bound on output rows and grant events.","type":"integer","editor":"number","minimum":1,"maximum":100,"default":12,"prefill":12},
+    "sort":{"title":"Order","description":"Prioritize closing dates or new postings.","type":"string","editor":"select","enum":["deadline","newest"],"enumTitles":["Closing soon","Newest first"],"default":"deadline"},
+    "enrich":{"title":"Include eligibility and awards","description":"Fetch the official synopsis for each opportunity.","type":"boolean","editor":"checkbox","default":true}
+  },"required":[],"additionalProperties":false
+}
