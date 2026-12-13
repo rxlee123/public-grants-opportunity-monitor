@@ -9,7 +9,7 @@ from .grants import search, validate
 
 
 async def publish(actor, records):
-    if not actor.is_at_home():
+    if not actor.is_at_home() or actor.get_charging_manager().get_pricing_info().pricing_model != 'PAY_PER_EVENT':
         if records:
             await actor.push_data(records)
         return len(records)

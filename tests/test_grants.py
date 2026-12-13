@@ -130,8 +130,18 @@ def test_view_fields():
                                                          (True, 3, 3, 3, 3), (True, 3, 1, 1, 1), (True, 3, 0, 1, 0)])
 def test_billing(home, size, limit, charges, writes):
     rows = [{'id': str(i)} for i in range(size)]
-    actor = Mock(is_at_home=lambda: home, push_data=AsyncMock(), charge=AsyncMock(side_effect=[
+    pricing = SimpleNamespace(get_pricing_info=lambda: SimpleNamespace(pricing_model='PAY_PER_EVENT'))
+    actor = Mock(is_at_home=lambda: home, get_charging_manager=lambda: pricing, push_data=AsyncMock(), charge=AsyncMock(side_effect=[
         SimpleNamespace(charged_count=int(i < limit), event_charge_limit_reached=i+1 >= limit) for i in range(size)]))
     assert asyncio.run(publish(actor, rows)) == (writes if home else size)
     assert actor.push_data.await_count == writes
     assert actor.charge.await_args_list == [call('opportunity-found', count=1, idempotency_key=f'grant-{i}') for i in range(charges)]
+
+
+def test_billing_without_ppe_pushes_all():
+    pricing = SimpleNamespace(get_pricing_info=lambda: SimpleNamespace(pricing_model=None))
+    actor = Mock(is_at_home=lambda: True, get_charging_manager=lambda: pricing, push_data=AsyncMock(), charge=AsyncMock())
+    rows = [{'id': '1'}, {'id': '2'}]
+    assert asyncio.run(publish(actor, rows)) == 2
+    actor.charge.assert_not_awaited()
+    actor.push_data.assert_awaited_once_with(rows)
