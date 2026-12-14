@@ -64,3 +64,6 @@ docker run --rm -e GRANTS_INPUT='{"keyword":"energy"}' -e OUTPUT_PATH=/tmp/out r
 
 
 Project site: https://rxlee123.github.io/
+
+
+- Technical Gist #21: [apify_monitor_client.py](https://gist.github.com/rxlee123/dc73348be760a32b989b89b13afc5f38) — zero-dependency diff alerts for all five live monitors.
