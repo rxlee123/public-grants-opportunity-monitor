@@ -1,5 +1,7 @@
 # Public Grants Opportunity Monitor | Grants.gov
 
+**[Run Live on Apify Store](https://apify.com/rannyx/public-grants-opportunity-monitor)**
+
 Turn a research topic into a deadline queue. Get posted US federal funding opportunities with award ranges, cost-sharing flags, applicant categories and a direct link to each notice. No Grants.gov account or API key required.
 
 Research offices can schedule a daily search, route notices by agency and compare IDs with yesterday’s dataset. Nonprofits can shortlist opportunities by applicant category before reading the full eligibility rules. Export the default dataset to JSON or CSV.
@@ -36,11 +38,11 @@ Omit `keyword` to browse all posted notices. Grants.gov searches full text, so m
 
 ## Pay per event
 
-Proposed Console event `opportunity-found` (Opportunity found) costs **$0.003 per unique notice per run** with either enrichment setting. Twelve notices would cost $0.036 in event charges. Check the published Pricing tab for actual rates. No custom event for empty results. Separate runs can return and charge for the same notice. The Actor checks the charge result before each dataset write and stops at the spending limit. Local runs skip billing.
+The `opportunity-found` event (Opportunity found) costs **$0.003 per unique notice per run** with either enrichment setting. Twelve notices would cost $0.036 in event charges. Check the published Pricing tab for actual rates. No custom event for empty results. Separate runs can return and charge for the same notice. The Actor checks the charge result before each dataset write and stops at the spending limit. Local runs skip billing.
 
 ## Connect an MCP client
 
-After publication, add the Actor to your [Apify MCP server](https://mcp.apify.com/) tool selection. Send the example JSON above as the Actor tool arguments. Try this prompt in your connected assistant.
+Add the Actor to your [Apify MCP server](https://mcp.apify.com/) tool selection. Send the example JSON above as the Actor tool arguments. Try this prompt in your connected assistant.
 
 > Run Public Grants Opportunity Monitor for energy with 12 results sorted by deadline. Group the returned notices by agency. Show the close date, award ceiling and source link. Flag unknown cost sharing for review.
 
