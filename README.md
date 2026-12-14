@@ -2,6 +2,7 @@
 
 **[Run Live on Apify Store](https://apify.com/rannyx/public-grants-opportunity-monitor)**
 
+[apify_monitor_client.py](https://gist.github.com/rxlee123/dc73348be760a32b989b89b13afc5f38) — zero-dependency diff alerts for all five live monitors.
 Turn a research topic into a deadline queue. Get posted US federal funding opportunities with award ranges, cost-sharing flags, applicant categories and a direct link to each notice. No Grants.gov account or API key required.
 
 Research offices can schedule a daily search, route notices by agency and compare IDs with yesterday’s dataset. Nonprofits can shortlist opportunities by applicant category before reading the full eligibility rules. Export the default dataset to JSON or CSV.
@@ -64,6 +65,3 @@ docker run --rm -e GRANTS_INPUT='{"keyword":"energy"}' -e OUTPUT_PATH=/tmp/out r
 
 
 Project site: https://rxlee123.github.io/
-
-
-- Technical Gist #21: [apify_monitor_client.py](https://gist.github.com/rxlee123/dc73348be760a32b989b89b13afc5f38) — zero-dependency diff alerts for all five live monitors.
